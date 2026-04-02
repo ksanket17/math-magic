@@ -1,0 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'Nunito', 'Comic Sans MS', cursive, sans-serif;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  overscroll-behavior: none;
+}
+
+/* Prevent canvas text selection / long-press menus on mobile */
+canvas {
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+/* --- Star burst particle --- */
+.star-particle {
+  position: absolute;
+  pointer-events: none;
+  animation: floatUp 1s ease-out forwards;
+}
+
+/* --- Correct / wrong overlay glow --- */
+.canvas-correct-glow {
+  box-shadow: 0 0 0 4px #22c55e, 0 0 24px 8px #86efac;
+}
+.canvas-wrong-glow {
+  box-shadow: 0 0 0 4px #ef4444, 0 0 24px 8px #fca5a5;
+}
+
+/* Kid-friendly card style */
+.kid-card {
+  @apply bg-white rounded-3xl shadow-2xl;
+}
+
+/* Large hit-area buttons */
+.btn-primary {
+  @apply px-6 py-3 rounded-2xl font-extrabold text-white text-lg
+         transition-all duration-150 active:scale-95 select-none
+         shadow-lg;
+}
